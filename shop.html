@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل المنتجات — سوق الواحة</title>
+<meta name="description" content="كل منتجات سوق الواحة في العريش: طازج، ألبان وأجبان، بقالة، مشروبات وسناكس. أسعار الفرع نفسها وتوصيل نفس اليوم.">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%230E3B2E'/%3E%3Cpath d='M24 13c0 6-4.6 9-4.6 9S24 24 24 30c0-6 4.6-8 4.6-8S24 19 24 13z' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>المنتجات</span></div>
+      <h1 id="shop-title">كل المنتجات</h1>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:8px">الأسعار زي ما هي في الفرع، وبتتحدث لو السوق اتغير.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:26px">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="shop-chips"></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <label class="search" style="min-width:200px">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <input type="search" id="shop-search" placeholder="دوّر على منتج…" aria-label="بحث في المنتجات">
+          </label>
+          <div class="sort">
+            <span>ترتيب:</span>
+            <select id="shop-sort" aria-label="ترتيب المنتجات">
+              <option value="featured">المميز</option>
+              <option value="price-asc">الأرخص الأول</option>
+              <option value="price-desc">الأغلى الأول</option>
+              <option value="rating">الأعلى تقييم</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="result-count" id="shop-count"></p>
+      <div class="grid-products" id="shop-grid"></div>
+    </div>
+  </section>
+
+  <section class="store" id="store">
+    <div class="wrap">
+      <div>
+        <span class="kicker">محتاج حاجة مش موجودة؟</span>
+        <h2>ابعتلنا على واتساب وإحنا نجيبها</h2>
+        <p>لو المنتج اللي بتدور عليه مش في القايمة، كلّمنا وإحنا بنجيبه في نفس اليوم لو متوفر عند الموردين.</p>
+      </div>
+      <div class="store-card">
+        <h3>تواصل مع الفرع</h3>
+        <div class="hours">
+          <div><span>واتساب</span><span dir="ltr">0100 000 0000</span></div>
+          <div><span>مواعيد التوصيل</span><span>لحد ١٠:٠٠ م</span></div>
+        </div>
+        <a class="btn btn-wa btn-block" style="margin-top:18px" href="https://wa.me/201000000000" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+        <p class="summary-note">الرقم تجريبي — الموقع نموذج للعرض.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
