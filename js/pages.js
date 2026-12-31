@@ -248,9 +248,15 @@
           '<span>' + p.name + '</span></div>' +
         '<h1>' + p.name + '</h1>' +
         '<div class="pdp-meta">' +
-          '<span>★ ' + p.rating.toFixed(1) + ' (' + p.reviews + ' تقييم)</span>' +
-          '<span>·</span><span>' + p.unit + '</span>' +
-          '<span>·</span><span>متوفر في الفرع</span>' +
+          '<span class="meta-rate">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>' +
+            '<b dir="ltr">' + p.rating.toFixed(1) + '</b>' +
+            '<span class="meta-sep">·</span>' +
+            '<span class="meta-count">' + p.reviews + ' تقييم</span>' +
+          '</span>' +
+          (p.name.indexOf(p.unit) > -1 ? '' : '<span class="meta-sep">·</span><span>' + p.unit + '</span>') +
+          '<span class="meta-sep">·</span>' +
+          '<span>متوفر في الفرع</span>' +
         '</div>' +
         '<div class="pdp-price">' +
           '<span class="now">' + money(p.price) + ' ' + STORE.currency + '</span>' +
@@ -270,7 +276,7 @@
         '<ul class="pdp-facts">' +
           '<li>' + WAHE_CHECK() + ' توصيل في نفس اليوم داخل ' + STORE.city + '</li>' +
           '<li>' + WAHE_CHECK() + ' الدفع عند الاستلام</li>' +
-          '<li>' + WAHE_CHECK() + ' استبدال أو استرجاع خلال ٢٤ ساعة</li>' +
+          '<li>' + WAHE_CHECK() + ' استبدال أو استرجاع خلال 24 ساعة</li>' +
         '</ul>' +
       '</div>';
 
@@ -385,7 +391,7 @@
       if (totals) {
         var remain = STORE.freeOver - WAHA.subtotal();
         totals.innerHTML = '' +
-          '<div><span>الإجمالي الفرعي (' + WAHA.count() + ' منتج)</span><span>' + money(WAHA.subtotal()) + ' ' + STORE.currency + '</span></div>' +
+          '<div><span>الإجمالي الفرعي · ' + WAHA.count() + ' منتج</span><span>' + money(WAHA.subtotal()) + ' ' + STORE.currency + '</span></div>' +
           '<div><span>التوصيل</span><span>' + (WAHA.fee() === 0 ? 'مجاني' : money(WAHA.fee()) + ' ' + STORE.currency) + '</span></div>' +
           '<div class="grand"><span>الإجمالي</span><span>' + money(WAHA.total()) + ' ' + STORE.currency + '</span></div>' +
           '<p class="summary-note">' + (remain > 0
